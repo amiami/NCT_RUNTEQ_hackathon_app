@@ -166,12 +166,25 @@ Dependabot が、gem や GitHub Actions の更新の PR を `main` 向けに自�
 
 | 種類 | 届く日 | 確認する人 | マージ |
 |---|---|---|---|
-| バージョン更新 | 毎日（一度に開く PR は5本まで） | その日の当番（毎日交代） | CI green ＋ 当番の承認で Squash merge。**11/6 以降はマージせず、PR は開いたまま残す** |
-| セキュリティ更新 | 脆弱性が見つかったとき（いつでも） | TL（届いた日のうちに） | CI green ＋ TL の承認で Squash merge。**11/7 まではマージする。11/8 に届いた分は発表が終わってからマージする** |
+| パッチ・マイナー更新 | 毎月1日・15日の 9:00（日本時間）。gem 用と GitHub Actions 用に、それぞれ1つの PR にまとまって届く | なし（自動） | CI がすべて green になると、自動で承認されて Squash merge される |
+| メジャー更新 | 同じ点検日。更新ごとに別の PR で届く | その月の当番 | 毎月20日以降に、当番がまとめて確認し、CI green なら Squash merge する |
 
-- 承認1名のルールは、当番（セキュリティ更新は TL）の承認で満たす
+当番（メジャー更新の確認）は月ごとに交代する（いったん3月まで）。
+
+| 月 | 当番 |
+|---|---|
+| 12月 | しば |
+| 1月 | まなぴ |
+| 2月 | いささん |
+| 3月 | たかやま |
+
+- 当番は、マージしたら本番を開いて動くかを確認し、Mattermost で共有する。届いていない月は、その旨を共有する
+- CI が落ちている・判断に迷うときは、マージせずに Mattermost で相談する
+- 脆弱性を直す更新や、`main` の CI が落ちているときは、20日を待たずに対応し、Mattermost で共有する
+- 自動マージされるのは、Dependabot が作ったままの PR だけ。人がコミットを足すと自動マージされないので、当番が確認してマージする
+- Dependabot の PR を `main` の最新に合わせるときは、「Update branch」を押さず、PR に `@dependabot rebase` とコメントする（Update branch を押すと、Dependabot がその PR を更新しなくなるため）
 - PR は閉じない。閉じると Dependabot が同じ更新の PR を作り直さなくなるため
-- 設定は `.github/dependabot.yml`。理由は [技術選定](tech-stack.md) を参照
+- 設定は `.github/dependabot.yml` と `.github/workflows/dependabot-auto-merge.yml`。理由は [技術選定](tech-stack.md) を参照
 
 ## (7) テストコード方針
 
