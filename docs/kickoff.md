@@ -185,7 +185,7 @@ Dependabot が、gem や GitHub Actions の更新の PR を `main` 向けに自�
 | 3月 | たかやま |
 
 - 自動マージされた更新は、点検日（1日・15日）の翌日までに当番が本番の動作を確認し、Mattermost で共有する
-- 当番がメジャー更新をマージしたときも、本番を開いて動くかを確認し、Mattermost で共有する。メジャー更新が届いていない月は、その旨を共有する
+- 当番がメジャー更新をマージしたときも、本番を開いて動くかを確認し、Mattermost で共有する。その月の作業が終わったら、自分の月の当番の Issue を閉じる。メジャー更新が届いていない月は、その旨を Mattermost で共有し、当番の Issue にもコメントして閉じる
 - CI が落ちているときや判断に迷うときは、マージを保留して Mattermost で相談する
 - 脆弱性を直す PR が自動マージされずに手動対応になったときや、`main` の CI が落ちているときは、20日を待たずに対応して Mattermost で共有する
 - Dependabot の PR を `main` の最新に合わせるときは、「Update branch」を押さず、PR に `@dependabot rebase` とコメントする（Update branch を押すと、Dependabot がその PR を更新しなくなるため）
